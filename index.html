@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telefon do'koni — ombor va sotuv dasturi</title>
+<style>
+body{margin:0;font:17px/1.55 "Segoe UI",system-ui,sans-serif;color:#17212b;background:#f3f5f7}
+.hero{background:#12324a;color:#fff;text-align:center;padding:56px 20px}
+h1{margin:0 0 10px;font-size:clamp(28px,5vw,44px)}
+.btn{display:inline-block;background:#14804a;color:#fff;text-decoration:none;font-weight:600;padding:15px 34px;border-radius:9px;margin-top:18px}
+.ver{color:#b9cddd;font-size:14px}
+main{max-width:920px;margin:0 auto;padding:30px 20px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #dde3e8;border-radius:10px;padding:18px}
+h2{margin-top:36px}h3{margin:0 0 6px}
+img{width:100%;border:1px solid #dde3e8;border-radius:10px;margin-bottom:6px}
+.muted{color:#66757f;font-size:14px}
+</style></head><body>
+<div class="hero">
+  <h1>Telefon do'koni dasturi</h1>
+  <p>IMEI skaner bilan kirim va sotuv. Windows uchun, internetsiz ishlaydi.</p>
+  <a class="btn" href="telefon-dokon.exe" download>Dasturni yuklab olish</a>
+  <p class="ver" id="ver"></p>
+</div>
+<main>
+  <div class="cols">
+    <div class="card"><h3>Kirim</h3>Telefonlarni ketma-ket skaner qilasiz, takroriy IMEI qabul qilinmaydi.</div>
+    <div class="card"><h3>Sotuv</h3>Skaner qiling, narx va to'lov turini tasdiqlang.</div>
+    <div class="card"><h3>Hisobot</h3>Qoldiq, tushum, yalpi foyda va Excelga yuklash.</div>
+  </div>
+  <h2>O'rnatish</h2>
+  <ol>
+    <li>Alohida papka oching, masalan <b>D:\Dokon</b>.</li>
+    <li>Yuklab olingan faylni shu papkaga ko'chiring va ikki marta bosing.</li>
+    <li>Windows ogohlantirsa: "Подробнее → Выполнить в любом случае" (More info → Run anyway).</li>
+  </ol>
+  <p>Keyingi yangilanishlarni dastur internet bor paytda o'zi o'rnatadi. Ma'lumotlaringiz o'chmaydi.</p>
+  <h2>Ko'rinishi</h2>
+  <img src="img/sotuv.png" alt="Sotuv oynasi">
+  <img src="img/hisobot.png" alt="Hisobot oynasi">
+  <p class="muted">Suratlardagi ma'lumotlar namuna.</p>
+</main>
+<script>
+fetch("version.json",{cache:"no-store"}).then(r=>r.json()).then(v=>document.getElementById("ver").textContent="Versiya "+v.version).catch(()=>{});
+</script>
+</body></html>
